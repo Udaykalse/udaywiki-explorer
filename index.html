@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Uday’s Wiki Explorer</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app-container" role="main">
+    <header class="app-header">
+      <h1>Uday’s Wiki Explorer</h1>
+      <button id="theme-toggle-btn" aria-label="Toggle dark mode" aria-pressed="false">☀️ Dark Mode</button>
+    </header>
+
+    <form id="wiki-search-form" role="search" aria-label="Wikipedia search form">
+      <div class="input-wrapper">
+        <input
+          type="search"
+          id="wiki-search-input"
+          placeholder="Search Wikipedia..."
+          aria-required="true"
+          autocomplete="off"
+        />
+        <button type="button" id="clear-input-btn" aria-label="Clear search input">✖</button>
+      </div>
+      <button type="submit" class="search-btn">Search</button>
+    </form>
+
+    <section id="search-history" aria-label="Search history"></section>
+
+    <section id="wiki-search-results" aria-live="polite" aria-atomic="true"></section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

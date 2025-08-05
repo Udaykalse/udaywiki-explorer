@@ -1,0 +1,359 @@
+/* Reset and base */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #fff;
+  color: #222;
+  font-family: 'Poppins', sans-serif, Arial, sans-serif;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  padding: 1rem;
+  transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+.app-container {
+  max-width: 720px;
+  width: 100%;
+  background: #fefefe;
+  padding: 2rem 2.5rem;
+  border-radius: 14px;
+  box-shadow: 0 12px 30px rgb(0 0 0 / 0.07);
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+  animation: fadeInUp 0.6s ease forwards;
+}
+
+@keyframes fadeInUp {
+  from {opacity: 0; transform: translateY(20px);}
+  to {opacity: 1; transform: translateY(0);}
+}
+
+.app-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.app-header h1 {
+  font-size: 2.8rem;
+  margin: 0;
+  user-select: none;
+}
+
+#theme-toggle-btn {
+  background: #f0f0f0;
+  border: none;
+  border-radius: 30px;
+  padding: 0.45rem 1.2rem;
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgb(0 0 0 / 0.08);
+  transition: background-color 0.3s ease;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+#theme-toggle-btn:hover,
+#theme-toggle-btn:focus {
+  background: #d8d8d8;
+  outline: none;
+}
+
+#wiki-search-form {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.input-wrapper {
+  position: relative;
+  flex-grow: 1;
+  min-width: 220px;
+}
+
+#wiki-search-input {
+  width: 100%;
+  padding: 0.75rem 2.8rem 0.75rem 1.2rem;
+  font-size: 1.15rem;
+  border: 2px solid #bbb;
+  border-radius: 8px;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+#wiki-search-input:focus {
+  border-color: #0055cc;
+  outline: none;
+  box-shadow: 0 0 6px #7eaaff99;
+}
+
+#clear-input-btn {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  border: none;
+  background: transparent;
+  font-size: 1.3rem;
+  cursor: pointer;
+  color: #888;
+  transition: color 0.25s ease;
+  padding: 0;
+}
+
+#clear-input-btn:hover {
+  color: #0055cc;
+}
+
+.search-btn {
+  background-color: #0055cc;
+  color: #fff;
+  font-size: 1.2rem;
+  font-weight: 600;
+  border: none;
+  border-radius: 8px;
+  padding: 0.75rem 2.25rem;
+  cursor: pointer;
+  box-shadow: 0 5px 15px rgb(0 85 204 / 0.3);
+  transition: background-color 0.3s ease;
+  flex-shrink: 0;
+}
+
+.search-btn:hover,
+.search-btn:focus {
+  background-color: #003f99;
+  outline: none;
+  box-shadow: 0 8px 22px rgb(0 63 153 / 0.5);
+}
+
+#search-history {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  padding-bottom: 0.5rem;
+}
+
+.history-item {
+  background: #e6f0ff;
+  border: 1px solid #a3c2ff;
+  color: #0055cc;
+  padding: 0.4rem 1rem;
+  font-size: 0.9rem;
+  border-radius: 30px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  user-select: none;
+}
+
+.history-item:hover,
+.history-item:focus {
+  background-color: #c2dbff;
+  outline: none;
+}
+
+#wiki-search-results {
+  display: flex;
+  flex-direction: column;
+  gap: 1.4rem;
+  max-height: 60vh;
+  overflow-y: auto;
+  scroll-behavior: smooth;
+  padding-right: 6px;
+}
+
+.result-card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 1rem 1.5rem;
+  box-shadow: 0 4px 18px rgb(0 0 0 / 0.07);
+  transition: box-shadow 0.3s ease, transform 0.3s ease;
+  cursor: pointer;
+}
+
+.result-card:focus,
+.result-card:hover {
+  box-shadow: 0 8px 28px rgb(0 0 0 / 0.12);
+  transform: translateY(-3px);
+  outline: none;
+}
+
+.result-card h2 {
+  margin: 0 0 0.3rem;
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #003366;
+}
+
+.result-card h2 a {
+  text-decoration: none;
+  color: inherit;
+  transition: color 0.25s ease;
+}
+
+.result-card h2 a:hover,
+.result-card h2 a:focus {
+  color: #0055cc;
+  outline: none;
+  text-decoration: underline;
+}
+
+.result-card p {
+  margin: 0 0 0.8rem;
+  font-size: 1rem;
+  line-height: 1.45;
+  color: #444;
+}
+
+.result-url {
+  font-size: 0.9rem;
+  color: #0066ff;
+  text-decoration: none;
+  word-break: break-all;
+  font-weight: 500;
+}
+
+.result-url:hover,
+.result-url:focus {
+  text-decoration: underline;
+  outline: none;
+}
+
+/* Loading spinner */
+.loading-spinner {
+  width: 3rem;
+  height: 3rem;
+  margin: 2rem auto;
+  border: 4px solid #cce0ff;
+  border-top-color: #0055cc;
+  border-radius: 50%;
+  animation: spin 1.1s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Messages */
+.no-results,
+.error-msg {
+  text-align: center;
+  font-weight: 600;
+  font-size: 1.1rem;
+  color: #666;
+  padding: 2rem 0;
+}
+
+.error-msg {
+  color: #d32f2f;
+}
+
+/* Dark mode styles */
+
+.dark-mode {
+  background-color: #121417;
+  color: #e0e0e0;
+}
+
+.dark-mode .app-container {
+  background-color: #1d2127;
+  box-shadow: 0 12px 30px rgb(0 0 0 / 0.9);
+}
+
+.dark-mode #wiki-search-input {
+  background-color: #2a2f38;
+  border-color: #555;
+  color: #ddd;
+}
+
+.dark-mode #wiki-search-input:focus {
+  background-color: #3b4252;
+  border-color: #66aaff;
+  box-shadow: 0 0 6px #66aaffaa;
+}
+
+.dark-mode #clear-input-btn {
+  color: #bbb;
+}
+
+.dark-mode #clear-input-btn:hover {
+  color: #66aaff;
+}
+
+.dark-mode .search-btn {
+  background-color: #66aaff;
+  box-shadow: 0 5px 15px rgb(102 170 255 / 0.6);
+  color: #112;
+}
+
+.dark-mode .search-btn:hover,
+.dark-mode .search-btn:focus {
+  background-color: #3a7eea;
+  box-shadow: 0 8px 22px rgb(58 126 234 / 0.8);
+  color: #eee;
+}
+
+.dark-mode #theme-toggle-btn {
+  background-color: #333844;
+  color: #aabbff;
+  box-shadow: none;
+}
+
+.dark-mode #theme-toggle-btn:hover,
+.dark-mode #theme-toggle-btn:focus {
+  background-color: #5566aa;
+}
+
+.dark-mode .history-item {
+  background-color: #33415e;
+  border-color: #5577cc;
+  color: #aabbee;
+}
+
+.dark-mode .history-item:hover,
+.dark-mode .history-item:focus {
+  background-color: #5577cc;
+  color: #f0f8ff;
+}
+
+.dark-mode .result-card {
+  background-color: #2a2f38;
+  box-shadow: 0 6px 22px rgb(0 0 0 / 0.9);
+  color: #ccc;
+}
+
+.dark-mode .result-card h2 a:hover,
+.dark-mode .result-card h2 a:focus {
+  color: #66aaff;
+}
+
+.dark-mode .result-url {
+  color: #88bbff;
+}
+
+.dark-mode .no-results,
+.dark-mode .error-msg {
+  color: #bbb;
+}
+.dark-mode .loading-spinner {
+  border-color: #444;
+  border-top-color: #66aaff;
+}
+
+input[type="search"]::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+  appearance: none;
+  display: none;
+}
